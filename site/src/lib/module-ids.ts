@@ -18,13 +18,32 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/**
+ * Walk up from `startDir` until a `modules/` directory is found, and return
+ * its path. Astro's build pipeline relocates this module into bundled
+ * chunks at varying depths (e.g. `dist/.prerender/chunks/`) depending on
+ * version, so a fixed relative offset (`../../../modules`) is not stable
+ * across Astro releases. Walking upward is depth-agnostic and works both
+ * for the source file (site/src/lib/) and for any bundled chunk location.
+ */
+function findModulesDir(startDir: string): string {
+  let dir = startDir;
+  for (let i = 0; i < 10; i++) {
+    const candidate = path.join(dir, 'modules');
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) {
+      return candidate;
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  throw new Error(`Could not locate a "modules" directory above ${startDir}`);
+}
+
 /** Read every module ID from the repo-root `modules/` directory, sorted. */
 export function getModuleIds(): string[] {
-  // Resolve relative to THIS file, not process.cwd(), so the path is stable
-  // regardless of where `astro build` is invoked from. This file lives at
-  // site/src/lib/, so the repo-root modules/ dir is three levels up.
   const here = path.dirname(fileURLToPath(import.meta.url));
-  const modulesDir = path.resolve(here, '../../../modules');
+  const modulesDir = findModulesDir(here);
   return fs
     .readdirSync(modulesDir)
     .filter((f) => f.endsWith('.md'))
