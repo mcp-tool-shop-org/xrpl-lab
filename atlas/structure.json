@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "40126111eaffeaf2668bdc8ec9dd3be5b991dbc1825f0a0481d416b6b6a50604",
+          "hash": "c11677a1393c87fba4cc3559712d5c1014706ee79566e01c55dcd562559915e6",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -55,6 +55,26 @@
       "files": [
         {
           "hash": "2c6a70ec29b61f9495ce6d1c93b3b765deeaf82fc099d6fd57ff47d0c8de96d6",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 15,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
+              "specifier": "@mcptoolshop/npm-launcher/bin/mcptoolshop-launch.js",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40mcptoolshop/npm-launcher"
+            }
+          ],
           "path": "bin/xrpl-lab.js"
         }
       ],
@@ -9823,6 +9843,430 @@
         {
           "hash": "593faed331a1aa6149b658432cbe68e55b9305e3b940913fbc0e0fa58b11346f",
           "path": "docs/receipts/2.7.9-warn-once-99edd1b/parity_report.txt"
+        },
+        {
+          "hash": "bc5dc3814dbc234def9a45b0a46c028352c14cdcb2e079ce3431ce345f381e7a",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/README.md"
+        },
+        {
+          "hash": "4af5e5001fdb3b2ae5f8ee5331f8c254dc993ff6168013f070074c634517d194",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/00_preflight.txt"
+        },
+        {
+          "hash": "25cd3d4e110683d94f89f8032b64c3d25ce89e5e0c3a398647fde2752f7d0614",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/00_snapshot.txt"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/01_run_receipt_literacy.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/01_run_receipt_literacy.exit"
+        },
+        {
+          "hash": "d1059f340468e3963feced9320df1d5e356181a9a3beb3e67b5edb331ea28f73",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/01_run_receipt_literacy.out"
+        },
+        {
+          "hash": "05a733b8c5898970526ff904036d407c8941e2296c6634842aed042f9716c56f",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/02_state_ledger_marks.json"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/03_doctor.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/03_doctor.exit"
+        },
+        {
+          "hash": "72b6ffa60bac176699d7d96d247da19b6fd7591ca6dd3c366cf975bf38afca50",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/03_doctor.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/04_recovery.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/04_recovery.exit"
+        },
+        {
+          "hash": "a195b7cf198e45c7684f186d913db4abfb09a6327ad110ba20b7f8ef59d4a6f3",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/04_recovery.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/05_proof_pack.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/05_proof_pack.exit"
+        },
+        {
+          "hash": "d7fa60e96bf37a86f544d88780238e091cced8ed344b07824b1e50d2b7934813",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/05_proof_pack.out"
+        },
+        {
+          "hash": "b84c1aec6ca762254cecdca2b9bfd5d0165582dfac8ccc2f5303cb13fe97ef5b",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/06_pack_real_meta.json"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/07_verify_real_live.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/07_verify_real_live.exit"
+        },
+        {
+          "hash": "8e10ad0b3b3c83da0a76c99150e5f192c9bee0740458dd5b45b7167a7ae1554d",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/07_verify_real_live.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/07_verify_real_live_json.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/07_verify_real_live_json.exit"
+        },
+        {
+          "hash": "31e3b865d4e8f309aa2f1440763e9d94681d0585d9018aca229b7c5e1db049f7",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/07_verify_real_live_json.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/08_verify_fake_txid_json.err"
+        },
+        {
+          "hash": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/08_verify_fake_txid_json.exit"
+        },
+        {
+          "hash": "239b4592a0d9ef06ae790d99fb6c0eeba250ade7abe422000d357d6ca740ddfb",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/08_verify_fake_txid_json.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/09_verify_fake_mark.err"
+        },
+        {
+          "hash": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/09_verify_fake_mark.exit"
+        },
+        {
+          "hash": "c948e6f4158452a1bcbcc1f8a54bdac62f728d421c4a01a7a1d1c2930c6d3074",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/09_verify_fake_mark.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/09_verify_fake_mark_json.err"
+        },
+        {
+          "hash": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/09_verify_fake_mark_json.exit"
+        },
+        {
+          "hash": "499db92d01a05031abc98194eab9292fe0148ab648a9170fd29dc98e4f457dd0",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/09_verify_fake_mark_json.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/10_verify_fake_seen_json.err"
+        },
+        {
+          "hash": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/10_verify_fake_seen_json.exit"
+        },
+        {
+          "hash": "dc1be4ea374e86a60bb5409ebe8b2fd7b70641fec70cacc85edfe656cea89fe0",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/10_verify_fake_seen_json.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/11_verify_true_txids_fake_mark_json.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/11_verify_true_txids_fake_mark_json.exit"
+        },
+        {
+          "hash": "f39ba5a7fe5ebd6b0570cfb4bf1dadbdd089ead464d9f788a741df71eca14b23",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/11_verify_true_txids_fake_mark_json.out"
+        },
+        {
+          "hash": "65c57e086be5f87fd935638ad6d476e31911114278e704d5b1d8de9d40284aa5",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/12_state_mark_raised.json"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/13_doctor_after_raise.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/13_doctor_after_raise.exit"
+        },
+        {
+          "hash": "da6215dc3a646d91155293579df0de476f37a86cfdfc9d671a50cb2b13a12902",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/13_doctor_after_raise.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/14_verify_fake_txid_own_signal.err"
+        },
+        {
+          "hash": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/14_verify_fake_txid_own_signal.exit"
+        },
+        {
+          "hash": "b004e9b12ea8459ca4cba2f9877579178c2fc62750365c8ee2e11c148146948c",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/14_verify_fake_txid_own_signal.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/14_verify_fake_txid_own_signal_json.err"
+        },
+        {
+          "hash": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/14_verify_fake_txid_own_signal_json.exit"
+        },
+        {
+          "hash": "24f029e6eeaf8a91585b97b70b01c41b575e90c555dad2981673c8ffb55d75e8",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/14_verify_fake_txid_own_signal_json.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/15_run_sees_reset.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/15_run_sees_reset.exit"
+        },
+        {
+          "hash": "eef59b5fd37337e47853dcd210863323ddcb255d78deed9b62456af3441d129e",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/15_run_sees_reset.out"
+        },
+        {
+          "hash": "c148e6f26ce3884ec8e25ea409a106702a870dbac38a1e51cef04487d7e299cc",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/16_state_after_seen.json"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/17_doctor_after_seen.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/17_doctor_after_seen.exit"
+        },
+        {
+          "hash": "d677bd6796e83c38a257ff1fbe49e810218d933e9f44f6f318cda4e4160f1793",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/17_doctor_after_seen.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/18_recovery_after_seen.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/18_recovery_after_seen.exit"
+        },
+        {
+          "hash": "a195b7cf198e45c7684f186d913db4abfb09a6327ad110ba20b7f8ef59d4a6f3",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/18_recovery_after_seen.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/19_rerun_force.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/19_rerun_force.exit"
+        },
+        {
+          "hash": "b0eaf206537ade2122835d1dd99807059773f39be7317fe0412516d6246e6716",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/19_rerun_force.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/20_recovery_after_rerun.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/20_recovery_after_rerun.exit"
+        },
+        {
+          "hash": "a195b7cf198e45c7684f186d913db4abfb09a6327ad110ba20b7f8ef59d4a6f3",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/20_recovery_after_rerun.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/21_doctor_after_rerun.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/21_doctor_after_rerun.exit"
+        },
+        {
+          "hash": "ea3034c807d1d856b5d0c20905a716e6c546a88e1c7d9f4747e6e50eca5ef8a4",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/21_doctor_after_rerun.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/22_proof_pack_after.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/22_proof_pack_after.exit"
+        },
+        {
+          "hash": "d7fa60e96bf37a86f544d88780238e091cced8ed344b07824b1e50d2b7934813",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/22_proof_pack_after.out"
+        },
+        {
+          "hash": "0b5cdfca0b90e0789fbb3249332cb50880deed3ca9cc33f8c8aa21671b463e51",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/23_pack_after_meta.json"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/24_verify_after_live.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/24_verify_after_live.exit"
+        },
+        {
+          "hash": "a264b412eedf0ed72929f5c53ae131e5017fc23210dcce703998e0a379660d49",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/24_verify_after_live.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/24_verify_after_live_json.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/24_verify_after_live_json.exit"
+        },
+        {
+          "hash": "114560d034e976a5e4d9e4d7cf21fb7a2657e58f179f6d5ba925499002f7bd13",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/24_verify_after_live_json.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/30_run_failure_literacy.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/30_run_failure_literacy.exit"
+        },
+        {
+          "hash": "3051a467ba47ee9db24475fbe1e487930584b447acf98df14183a9eed685c16b",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/30_run_failure_literacy.out"
+        },
+        {
+          "hash": "3e83a326839039056ec32739e78dd476bad7a1391dd37646e96832143c03631d",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/31_state_mark_raised_again.json"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/32_rerun_one_module.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/32_rerun_one_module.exit"
+        },
+        {
+          "hash": "c8fdd72de8cc8ee877f37b670d90e53d9ca91ed90ff4bcaaa71b7637b4c6e0d3",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/32_rerun_one_module.out"
+        },
+        {
+          "hash": "91dae0e335e4451b6ce69c685b4d3b024431a512d4abab8f3017674be6bc6d84",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/33_state_two_epochs.json"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/34_doctor_one_module_wiped.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/34_doctor_one_module_wiped.exit"
+        },
+        {
+          "hash": "4bbff339d507747c391bda4700ba9c395dcc5dece99a265a1cbdb7e3fd6f84c8",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/34_doctor_one_module_wiped.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/35_recovery_one_module_wiped.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/35_recovery_one_module_wiped.exit"
+        },
+        {
+          "hash": "499bd82b9c4eae0aec2c9614f6f4fb4bfa0be04b26465c16646ed325b4b42ded",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/35_recovery_one_module_wiped.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/36_rerun_other_module.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/36_rerun_other_module.exit"
+        },
+        {
+          "hash": "bba81a7555edb48ab5fd36347805a39851e28e566b7b4ca99e1239e8a0592be9",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/36_rerun_other_module.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/37_doctor_all_reproven.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/37_doctor_all_reproven.exit"
+        },
+        {
+          "hash": "c7b735e1830cf5c1cbc4b93cd119dd20dd0e4ad64cf7a90c6a1deb0e38d7618c",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/37_doctor_all_reproven.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/38_recovery_all_reproven.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/38_recovery_all_reproven.exit"
+        },
+        {
+          "hash": "a195b7cf198e45c7684f186d913db4abfb09a6327ad110ba20b7f8ef59d4a6f3",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/38_recovery_all_reproven.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/39_proof_pack_final.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/39_proof_pack_final.exit"
+        },
+        {
+          "hash": "d7fa60e96bf37a86f544d88780238e091cced8ed344b07824b1e50d2b7934813",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/39_proof_pack_final.out"
+        },
+        {
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/40_verify_final_live_json.err"
+        },
+        {
+          "hash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/40_verify_final_live_json.exit"
+        },
+        {
+          "hash": "5795a20886d20d31de753329ad539accfae5f840d430cc6e98134c75f63958c0",
+          "path": "docs/receipts/2.8.0-reset-live-check-61cbd9a/raw/40_verify_final_live_json.out"
         }
       ],
       "globs": [
@@ -10026,7 +10470,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "0ce11432efd5bbf0ebdbf6d2ad21be6b46305bdeeab77930dd71fb5296687066",
+          "hash": "bac7fd1ec06957977e7611f8ed6d665eea40c90de2205e142445274cbcada25f",
           "path": "CHANGELOG.md"
         },
         {
@@ -10038,23 +10482,23 @@
           "path": "LICENSE"
         },
         {
-          "hash": "586b408468393e0d41b107cbab74e4258fc3cd3e1bd7d264815c809392fc3c63",
+          "hash": "697e60380bcbd33878d738ca7e2e897606c46d20ac2296812047fea9667e9bdc",
           "path": "README.es.md"
         },
         {
-          "hash": "d5971a15f29040d753e7ce5705f23e5cef9aee11b5401846bb883c75cc804acc",
+          "hash": "ac7d37e6a620ce9f15e3aa6623b6295c7f03c2f951554858220f2897feb8f96b",
           "path": "README.fr.md"
         },
         {
-          "hash": "7e2d2160bd5a7707b884ae152b38542f0489a36f2d2e37c7a08843029b889d06",
+          "hash": "87d6e3fcb6d346617afcf459f6913ea520fbbf0c7fe3e7ae949ca90e507f3e3d",
           "path": "README.hi.md"
         },
         {
-          "hash": "ca5c366afdbcceeb8dbcd00be8c3bbe3000413eacb8484000eb94438e64a2689",
+          "hash": "10da7cfb4187688a7685726f9e5b48bce930bcbbd81e7e26ef14f51aa58eb3e3",
           "path": "README.it.md"
         },
         {
-          "hash": "295c9466f04a9aa0438fe3a8ede660e903759605765506fbb27d3aacae373766",
+          "hash": "fc99b4a7eb6d62af1fa1d84b8526b512a94a5a22ba5755caa425f78d6d82ff6d",
           "path": "README.ja.md"
         },
         {
@@ -10062,11 +10506,11 @@
           "path": "README.md"
         },
         {
-          "hash": "bd453a98b7a0f2c5477f761266988981b4ecce297a5334b58c2433578005d3c5",
+          "hash": "6d9cc3201902ce750b975b286756ce26db452755d23a129aa2207112dab33574",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "5b463c5a9c029dcd3bb8208c0dd62d76e6c88befdbd22436769dac2ab879d02b",
+          "hash": "9c9d59b806ade6ad3245c8e1c6700eca61b86c8d3653f1dbd4be04766856242b",
           "path": "README.zh.md"
         },
         {
@@ -10187,15 +10631,67 @@
       "externals": 0,
       "files": [
         {
-          "hash": "7ae5c4ec9645b9c5f45c3c9385013dfbebfa93caa96384459f25028a1c324c44",
+          "hash": "ebb16df5ef3b43bb345af537eebb611c7d9da5353c3c2a0d8a428ced20434269",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "3c2e6d16e43a9caa998269ec47c85ab41ca6d6ac6829aa3d9d99835ad4267bdc",
+          "hash": "9ad2cba5689b84e848118150ecb8d9d67ab412f9d351790286872695436af76f",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "3774467a8c63124a417bbc29ada778970b1ca8826d1fd3e6d57f4689670b97a4",
+          "hash": "1a3994e8baaa8be6078cf9c1b38cbfdd91b109edbffa045ca6f3529cda7880a8",
           "path": "site/package.json"
         },
         {
@@ -10205,6 +10701,38 @@
         {
           "constantOnly": true,
           "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -10216,7 +10744,7 @@
           "path": "site/src/content/docs/handbook/beginners.md"
         },
         {
-          "hash": "b88974100bb3d4c10afd3944408057d6f65c54cce1a25a993a5e251884720e34",
+          "hash": "ef7cdd7b983b3764e1dee553c502d902743259ea1dced09c8d70e1459efecde0",
           "path": "site/src/content/docs/handbook/commands.md"
         },
         {
@@ -10306,8 +10834,34 @@
         },
         {
           "hash": "b5307aeebce2890dad419acf9b1141ead5be9ebda4e2a73f6abc3707dba47d1b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "site/src/lib/artifacts-panels.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "site/src/lib/artifacts-panels.test.ts",
           "testFramework": "vitest"
@@ -10333,8 +10887,40 @@
         },
         {
           "hash": "2772996215b4cda0eed3deca6aaff7d65c4708fa5cf45a2041edd68b7d12d6dc",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "site/src/lib/dashboard-ui.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "site/src/lib/dashboard-ui.test.ts",
           "testFramework": "vitest"
@@ -10373,11 +10959,44 @@
           "exports": [
             "getModuleIds"
           ],
-          "hash": "4f2eb64508917f6c31fcefac5949e662b7cec58222656d565f4cc903b2783e18",
+          "failurePaths": [
+            {
+              "in": "findModulesDir",
+              "kind": "throw",
+              "line": 40
+            }
+          ],
+          "hash": "f7d381b12808a7678a31819d53bf7481bd6855f8233bf68d85e9096ec3183d20",
           "path": "site/src/lib/module-ids.ts"
         },
         {
           "hash": "914479376d1fa029124a292e14b1ab9f0c5cf488257e6cc50ea71bb81cf22e65",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/site-config.ts"
@@ -10385,6 +11004,12 @@
           "importsFiles": [
             "site/src/site-config.ts",
             "site/src/styles/global.css"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
           ],
           "path": "site/src/pages/404.astro"
         },
@@ -10469,6 +11094,92 @@
         },
         {
           "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/site-config.ts"
@@ -10477,13 +11188,40 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "fe324f810bf615b9f71a084a726e26a289cf1b2effd32fa6f89d75468093696d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "site/src/data/curriculum.json"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
           ],
           "path": "site/src/site-config.ts"
         },
@@ -10626,6 +11364,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/cov_cli/test_cli_facilitator_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -10716,6 +11455,7 @@
             "xrpl_lab/workshop.py"
           ],
           "path": "tests/cov_cli/test_cli_learner_flows.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -10781,6 +11521,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/cov_cli/test_cli_verify_commands.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -10852,6 +11593,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/cov_cli/test_cli_wallet_network_authoring.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -10913,6 +11655,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/cov_cli/test_reporting_artifacts.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -10952,6 +11695,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/cov_cli/test_state_and_atomic_edges.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11076,6 +11820,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/cov_handlers_a/test_handlers_a_amm_strategy.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11142,6 +11887,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/cov_handlers_a/test_handlers_a_channel_dex.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11223,6 +11969,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/cov_handlers_a/test_handlers_a_core.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11327,6 +12074,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/cov_handlers_a/test_handlers_a_nft_escrow_multisig.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11342,6 +12090,7 @@
             "tests/cov_handlers_a/_h.py"
           ],
           "path": "tests/cov_handlers_a/test_handlers_a_submit_table.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11393,6 +12142,7 @@
             "xrpl_lab/runtime.py"
           ],
           "path": "tests/cov_handlers_b/test_handlers_b_explorer.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11445,6 +12195,7 @@
             "xrpl_lab/runtime.py"
           ],
           "path": "tests/cov_handlers_b/test_handlers_b_gate_mpt.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11532,6 +12283,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/cov_handlers_b/test_handlers_b_identity.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11587,6 +12339,7 @@
             "xrpl_lab/runtime.py"
           ],
           "path": "tests/cov_handlers_b/test_handlers_b_payments.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11651,6 +12404,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/cov_handlers_b/test_handlers_b_tokens_nft.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11744,6 +12498,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/cov_testnet/test_reads.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11789,6 +12544,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/cov_testnet/test_submit_builders.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11862,6 +12618,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/cov_testnet/test_submit_paths_and_infra.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11918,6 +12675,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_amm.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11929,6 +12687,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_amm_swap_chains.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11941,6 +12700,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_amm_testnet.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11971,6 +12731,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_api_contract.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12003,6 +12764,7 @@
             "xrpl_lab/workshop.py"
           ],
           "path": "tests/test_appledouble_glob.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12011,6 +12773,7 @@
             "xrpl_lab/_atomic.py"
           ],
           "path": "tests/test_atomic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12028,6 +12791,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_audit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12056,6 +12820,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_checks.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12103,7 +12868,8 @@
             "xrpl_lab/doctor.py",
             "xrpl_lab/state.py"
           ],
-          "path": "tests/test_cli.py"
+          "path": "tests/test_cli.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12126,6 +12892,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_course_one_ledger.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12150,6 +12917,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_credentials.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12158,7 +12926,8 @@
             "xrpl_lab/curriculum.py",
             "xrpl_lab/modules.py"
           ],
-          "path": "tests/test_curriculum.py"
+          "path": "tests/test_curriculum.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12198,6 +12967,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_custodial.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12232,6 +13002,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_delivered_amount.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12260,6 +13031,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_deposit_gate.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12273,6 +13045,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_dex.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12286,6 +13059,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_did.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12315,6 +13089,11 @@
             "xrpl_lab/curriculum_manifest.py"
           ],
           "path": "tests/test_docs_drift.py",
+          "pytestStyle": true,
+          "selfRun": {
+            "in": "tests",
+            "run": "python test_docs_drift.py"
+          },
           "testFramework": "pytest"
         },
         {
@@ -12325,6 +13104,7 @@
             "xrpl_lab/workshop.py"
           ],
           "path": "tests/test_doctor.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12345,6 +13125,7 @@
             "xrpl_lab/server.py"
           ],
           "path": "tests/test_doctor_banner_contract.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12355,7 +13136,8 @@
           "names": [
             "xrpl_lab/handlers.py"
           ],
-          "path": "tests/test_doctor_pedagogy.py"
+          "path": "tests/test_doctor_pedagogy.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12367,6 +13149,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_dry_run_owner_buckets.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12382,6 +13165,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_dry_run_wallet_keying.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12406,6 +13190,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_envelope_pedagogy.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12413,7 +13198,8 @@
           "importsFiles": [
             "xrpl_lab/errors.py"
           ],
-          "path": "tests/test_errors.py"
+          "path": "tests/test_errors.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12426,6 +13212,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_escrow.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12443,6 +13230,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_freeze.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12464,6 +13252,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_ft001_precondition_verify.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12475,6 +13264,7 @@
             "xrpl_lab/workshop.py"
           ],
           "path": "tests/test_ft002_verified_surfacing.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12506,6 +13296,7 @@
             "xrpl_lab/server.py"
           ],
           "path": "tests/test_host_origin_guard.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12519,6 +13310,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_hygiene.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12534,7 +13326,8 @@
             "xrpl_lab/state.py",
             "xrpl_lab/workshop.py"
           ],
-          "path": "tests/test_last_completed_tie.py"
+          "path": "tests/test_last_completed_tie.py",
+          "pytestStyle": true
         },
         {
           "hash": "2683c848eecebd8a679beb15ec97a027fe865f6adc9f01b32b64e03eb1e08bfd",
@@ -12543,6 +13336,7 @@
             "xrpl_lab/modules.py"
           ],
           "path": "tests/test_linter.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12581,6 +13375,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_live_fire_run1.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12628,6 +13423,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_live_fire_run2.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12643,6 +13439,7 @@
             "xrpl_lab/modules.py"
           ],
           "path": "tests/test_modules.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12656,6 +13453,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_mpt.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12674,6 +13472,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_mpt_distribution.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12703,6 +13502,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_multisig.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12771,6 +13571,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_network_reset.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12786,6 +13587,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_network_safety.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12799,6 +13601,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_nft.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12818,6 +13621,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_numeric_law.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12825,7 +13629,8 @@
           "importsFiles": [
             "xrpl_lab/modules.py"
           ],
-          "path": "tests/test_payloads.py"
+          "path": "tests/test_payloads.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12844,6 +13649,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_payment_channel.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12872,6 +13678,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_permissioned_domains.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12894,6 +13701,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_product_smoke.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12907,6 +13715,7 @@
             "xrpl_lab/registry.py"
           ],
           "path": "tests/test_registry.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12919,6 +13728,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_reporting.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12936,6 +13746,7 @@
             "xrpl_lab/reserves.py"
           ],
           "path": "tests/test_reserve_facts.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12949,6 +13760,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reserves.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13019,6 +13831,7 @@
             "xrpl_lab/workshop.py"
           ],
           "path": "tests/test_reset_recovery.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13072,6 +13885,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reset_signal.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13093,6 +13907,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reswarm3_actions.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13105,6 +13920,7 @@
             "xrpl_lab/server.py"
           ],
           "path": "tests/test_reswarm3_api.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13145,6 +13961,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reswarm3_backend.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13160,6 +13977,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reswarm3_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13200,6 +14018,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reswarm3_fixups.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13229,6 +14048,7 @@
             "xrpl_lab/workshop.py"
           ],
           "path": "tests/test_reswarm3_stagec_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13264,6 +14084,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_reswarm3_stagec_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13295,6 +14116,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_reswarm3_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13318,6 +14140,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reswarm3_verify_flag.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13339,6 +14162,7 @@
             "xrpl_lab/server.py"
           ],
           "path": "tests/test_reswarm4_api.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13370,6 +14194,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reswarm4_backend_core.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13403,6 +14228,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reswarm4_backend_handlers.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13426,6 +14252,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_reswarm4_reporting_audit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13453,6 +14280,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_reswarm4_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13475,6 +14303,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_reswarm_stage_a.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13506,6 +14335,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_runner.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13525,6 +14355,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_runner_isolation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13550,6 +14381,7 @@
             "xrpl_lab/server.py"
           ],
           "path": "tests/test_runner_ws.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13574,6 +14406,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/test_runtime_rate_limit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13584,7 +14417,8 @@
           "names": [
             "site/src/lib/api.ts"
           ],
-          "path": "tests/test_schema_drift.py"
+          "path": "tests/test_schema_drift.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -13597,6 +14431,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_send_fund.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13622,6 +14457,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_server.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13639,6 +14475,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_state.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13656,6 +14493,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_strategy.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13681,6 +14519,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_token_escrow.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13699,6 +14538,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13711,6 +14551,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_trust_line.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13751,6 +14592,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v261_argon_round1.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13791,6 +14633,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v261_followups.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13810,6 +14653,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v261_practice_payments.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13842,6 +14686,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v261_review_round.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13886,6 +14731,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v261_sweep_fixes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13905,6 +14751,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v262_dry_run_keying.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13934,6 +14781,7 @@
             "xrpl_lab/workshop.py"
           ],
           "path": "tests/test_v262_rejections_recorded.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13946,6 +14794,7 @@
             "xrpl_lab/cli.py"
           ],
           "path": "tests/test_v262_utf8_stdio.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -13981,6 +14830,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v270_live_sweep_fixes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14020,6 +14870,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v270_xrplpy5_seeds.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14048,6 +14899,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/test_v271_argon_round1.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14089,6 +14941,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v271_helper_accounts.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14117,6 +14970,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v271_live_verify_rejections.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14141,6 +14995,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v271_offline_mode.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14159,6 +15014,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v271_validated_records.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14201,6 +15057,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v272_deposit_gate_cleanup.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14225,6 +15082,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v273_failed_record_links.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14294,6 +15152,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v274_course_sweep_fixes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14317,6 +15176,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v275_superseded_records.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14336,6 +15196,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_v277_last_error.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14348,7 +15209,8 @@
             "xrpl_lab/state.py",
             "xrpl_lab/workshop.py"
           ],
-          "path": "tests/test_v278_support_bundle_ported.py"
+          "path": "tests/test_v278_support_bundle_ported.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14370,6 +15232,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_v279_state_warning_once.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14401,6 +15264,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v2_api.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14428,6 +15292,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_v2_capstone.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14496,6 +15361,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v2_core.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14512,6 +15378,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v2_gameecon.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14523,6 +15390,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_v2_kbsource.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14537,6 +15405,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v2_lifecycle.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14559,6 +15428,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_v2_transport.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14570,6 +15440,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_v2_verify.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14583,6 +15454,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_verify.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14598,6 +15470,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_verify_artifact.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14608,7 +15481,8 @@
           "importsFiles": [
             "xrpl_lab/__init__.py"
           ],
-          "path": "tests/test_version_fallback.py"
+          "path": "tests/test_version_fallback.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14624,6 +15498,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/test_w2_actions_custodial_delivered_amount.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14634,6 +15509,7 @@
             "xrpl_lab/errors.py"
           ],
           "path": "tests/test_w2_actions_wallet_win32_acl.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14655,6 +15531,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/test_w2_api_cli_credential_leak.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14672,6 +15549,7 @@
             "xrpl_lab/server.py"
           ],
           "path": "tests/test_w2_api_cli_dry_run.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14686,7 +15564,8 @@
           "importsFiles": [
             "xrpl_lab/api/runner_ws.py"
           ],
-          "path": "tests/test_w2_api_cli_ws_redaction.py"
+          "path": "tests/test_w2_api_cli_ws_redaction.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14700,6 +15579,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_w2_cli_wallet_acl_exit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14711,7 +15591,8 @@
             "xrpl_lab/state.py",
             "xrpl_lab/workshop.py"
           ],
-          "path": "tests/test_w2_core_state_credential_redaction.py"
+          "path": "tests/test_w2_core_state_credential_redaction.py",
+          "pytestStyle": true
         },
         {
           "hash": "6d46fdc941edb2ff9f21f4613e04a3d7bc3afadc316989b848a0fe97f4c85c4e",
@@ -14719,11 +15600,13 @@
             "xrpl_lab/reporting.py"
           ],
           "path": "tests/test_w2_core_state_session_export_symlink.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
           "hash": "56950c59a9f4089653b09e8cef4efaf2b95aa729877fdbb6c4254027f2fb0002",
-          "path": "tests/test_w2_dashboard_dryrun_autostart.py"
+          "path": "tests/test_w2_dashboard_dryrun_autostart.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14751,6 +15634,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w2_handlers_token_escrow_noopt.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14767,6 +15651,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w2_transport_dryrun_reserve.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14782,6 +15667,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_w2_transport_retry_sequence.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14795,6 +15681,7 @@
             "xrpl_lab/errors.py"
           ],
           "path": "tests/test_w4_actions_icacls_userdomain.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14809,6 +15696,7 @@
             "xrpl_lab/state.py"
           ],
           "path": "tests/test_w4_api_cli_wallet_create_save_state.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14822,7 +15710,8 @@
           "importsFiles": [
             "xrpl_lab/api/runner_ws.py"
           ],
-          "path": "tests/test_w4_api_cli_ws_redaction_shapes.py"
+          "path": "tests/test_w4_api_cli_ws_redaction_shapes.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14838,6 +15727,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/test_w4_handlers_fundresult_message.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14865,6 +15755,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w4_handlers_issuer_reuse.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14877,6 +15768,7 @@
             "xrpl_lab/transport/xrpl_testnet.py"
           ],
           "path": "tests/test_w4_transport_pin_sequence.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14884,7 +15776,8 @@
           "importsFiles": [
             "xrpl_lab/linter.py"
           ],
-          "path": "tests/test_w5_core_state_zero_action_heading.py"
+          "path": "tests/test_w5_core_state_zero_action_heading.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14896,7 +15789,8 @@
           "importsFiles": [
             "xrpl_lab/modules.py"
           ],
-          "path": "tests/test_w5_curriculum_honest_verify_checks.py"
+          "path": "tests/test_w5_curriculum_honest_verify_checks.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -14909,6 +15803,7 @@
           ],
           "hash": "56cf1118cf0c807d5d44bb9e4fd6f986802b95ab2bc0ff2d5cb93c5996cb7147",
           "path": "tests/test_w5_dashboard_dryrun_behavior.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14937,6 +15832,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w5_handlers_credit_unit_labels.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14957,6 +15853,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w5_handlers_verify_assert.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14965,6 +15862,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w5_transport_fee_debit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -14988,6 +15886,7 @@
             "xrpl_lab/transport/base.py"
           ],
           "path": "tests/test_w6_api_cli_config_non_testnet_no_retry.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15008,6 +15907,7 @@
             "xrpl_lab/cli.py"
           ],
           "path": "tests/test_w6_api_cli_named_labexception.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15025,7 +15925,8 @@
             "xrpl_lab/api/runner_ws.py",
             "xrpl_lab/api/schemas.py"
           ],
-          "path": "tests/test_w6_api_cli_run_state_signal.py"
+          "path": "tests/test_w6_api_cli_run_state_signal.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15037,7 +15938,8 @@
           "importsFiles": [
             "xrpl_lab/modules.py"
           ],
-          "path": "tests/test_w6_curriculum_expected_args.py"
+          "path": "tests/test_w6_curriculum_expected_args.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15054,6 +15956,7 @@
             "site/src/lib/api.ts"
           ],
           "path": "tests/test_w6_dashboard_run_state.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15083,6 +15986,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w6_handlers_named_fix.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15104,6 +16008,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w7_api_cli_audit_verify.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15117,7 +16022,8 @@
             "xrpl_lab/cli.py",
             "xrpl_lab/state.py"
           ],
-          "path": "tests/test_w7_api_cli_cohort_all_verified.py"
+          "path": "tests/test_w7_api_cli_cohort_all_verified.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15134,6 +16040,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w7_core_state_audit_pack_verify_surface.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15148,7 +16055,8 @@
             "xrpl_lab/state.py",
             "xrpl_lab/workshop.py"
           ],
-          "path": "tests/test_w7_core_state_support_bundle_warn_icons.py"
+          "path": "tests/test_w7_core_state_support_bundle_warn_icons.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15161,7 +16069,8 @@
           "importsFiles": [
             "xrpl_lab/modules.py"
           ],
-          "path": "tests/test_w7_curriculum_issuer_reuse_prose.py"
+          "path": "tests/test_w7_curriculum_issuer_reuse_prose.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -15196,6 +16105,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w7_handlers_reuse_cleanup.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15210,6 +16120,7 @@
             "xrpl_lab/transport/dry_run.py"
           ],
           "path": "tests/test_w7_transport_object_create_reserve.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15218,6 +16129,7 @@
             "xrpl_lab/actions/wallet.py"
           ],
           "path": "tests/test_wallet.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15235,6 +16147,7 @@
             "xrpl_lab/workshop.py"
           ],
           "path": "tests/test_workshop.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -15246,6 +16159,7 @@
             "xrpl_lab/api/runner_ws.py"
           ],
           "path": "tests/test_ws_backpressure.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -24158,10 +25072,10 @@
       "to": "xrpl_lab"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "61cbd9a84d0beec56f47e40d677955503d7a003b",
-    "tracked": 2785
+    "commit": "e5138caea8115f8fa7ec3f7e89d4cf4cc4d2f66c",
+    "tracked": 2891
   },
   "landings": [
     {
@@ -24202,11 +25116,6 @@
     },
     {
       "readers": [
-        {
-          "by": "site/src/lib/module-ids.ts",
-          "call": "readdirSync",
-          "confidence": "ast"
-        },
         {
           "by": "tests/test_appledouble_glob.py",
           "call": "glob",
@@ -24640,6 +25549,27 @@
     {
       "readers": [
         {
+          "by": "site/src/lib/module-ids.ts",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "site/src/lib/module-ids.ts",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "site/src/lib/module-ids.ts",
+          "call": "statSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/lib/modules",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "tests/test_w2_dashboard_dryrun_autostart.py",
           "call": "literal",
           "confidence": "ast",
@@ -24867,7 +25797,120 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "@mcptoolshop/xrpl-lab",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "2.8.0"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door CI, job site-test, step Install site dependencies: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@mcptoolshop/npm-launcher",
+      "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
+      "range": "^1.2.0",
+      "unknown": "no lockfile",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.43.2",
+      "version": "0.43.2",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^1.1.0",
+      "version": "1.7.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.4.13",
+      "version": "7.4.13",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "jsdom",
+      "purl": "pkg:npm/jsdom",
+      "range": "^26.1.0",
+      "version": "26.1.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [
+    {
+      "doors": [
+        "Release"
+      ],
+      "how": "named by the publish",
+      "manifest": "package.json",
+      "name": "@mcptoolshop/xrpl-lab",
+      "purl": "pkg:npm/%40mcptoolshop/xrpl-lab",
+      "repository": "https://github.com/mcp-tool-shop-org/xrpl-lab",
+      "version": "2.8.0"
+    }
+  ],
   "submodules": [],
   "symlinks": [],
   "testFiles": 195,
