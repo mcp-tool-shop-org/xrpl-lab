@@ -1,16 +1,15 @@
 # xrpl-lab: how it works
 
-Mapped at 2026-11-13 from commit 61cbd9a by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit e5138ca by Atlas 1.28.0.
 
 ## What this is
 
 10 parts, mostly Python (241 files), Astro (13), TypeScript (8), CSS (4), shell (3), JavaScript (2) and HTML (1). Work enters through 8 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run xrpl-lab.
 
-## What changed since 2026-11-11 (51099c6)
+## What changed since 2026-11-13 (61cbd9a)
 
-- modules/ is now also read by tests/test_appledouble_glob.py.
-- tests/fixtures/proof_pack_sealed_by_2_7_9.json is now read by tests/test_network_reset.py, tests/test_reset_recovery.py and tests/test_reset_signal.py.
-- 9 files added and 24 changed content, across 5 parts.
+- site/src/lib/modules is now read by site/src/lib/module-ids.ts.
+- 106 files added and 14 changed content, across 4 parts.
 
 ## What comes in
 
@@ -57,7 +56,7 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **bin/xrpl-lab.js** and **xrpl_lab/__init__.py** changed together in 6 of 7 commits, though neither part imports the other.
+- **bin/xrpl-lab.js** and **xrpl_lab/__init__.py** changed together in 5 of 6 commits, though neither part imports the other.
 - **xrpl_lab/api/routes.py** and **xrpl_lab/state.py** changed together in 5 of 8 commits, inside the xrpl_lab part.
 - **xrpl_lab/doctor.py** and **xrpl_lab/workshop.py** changed together in 4 of 7 commits, inside the xrpl_lab part.
 
@@ -85,7 +84,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, modules/, presets/, the repository root and site/; 3 writes with paths built at run time may land here.
+People write .github/, modules/, the repository root and site/. The data in docs/ and presets/ is written by no code this map names; 3 writes with paths built at run time may land here.
 
 ## Where to start
 

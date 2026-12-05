@@ -41,40 +41,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 9,
-      "changed": 24,
+      "added": 106,
+      "assigned": 0,
+      "changed": 14,
       "moved": 0,
-      "parts": 5,
-      "removed": 0
+      "parts": 4,
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
         "kind": "landing",
-        "sentence": "modules/ is now also read by tests/test_appledouble_glob.py.",
+        "sentence": "site/src/lib/modules is now read by site/src/lib/module-ids.ts.",
         "subjects": [
-          "modules/",
-          "tests/test_appledouble_glob.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "tests/fixtures/proof_pack_sealed_by_2_7_9.json is now read by tests/test_network_reset.py, tests/test_reset_recovery.py and tests/test_reset_signal.py.",
-        "subjects": [
-          "tests/fixtures/proof_pack_sealed_by_2_7_9.json",
-          "tests/test_network_reset.py",
-          "tests/test_reset_recovery.py",
-          "tests/test_reset_signal.py"
+          "site/src/lib/modules",
+          "site/src/lib/module-ids.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "9 files added and 24 changed content, across 5 parts.",
+        "sentence": "106 files added and 14 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "51099c69c43c0f62f92afc994acd14723e9ad857",
-      "generatedAt": "2026-11-11T22:52:57.330Z"
+      "commit": "61cbd9a84d0beec56f47e40d677955503d7a003b",
+      "generatedAt": "2026-11-13T12:14:16.693Z"
     },
     "unchanged": false
   },
@@ -82,7 +74,7 @@
     {
       "a": "bin/xrpl-lab.js",
       "b": "xrpl_lab/__init__.py",
-      "either": 7,
+      "either": 6,
       "partLabels": [
         "bin",
         "xrpl_lab"
@@ -92,7 +84,7 @@
         "xrpl_lab"
       ],
       "relation": "none",
-      "shared": 6
+      "shared": 5
     },
     {
       "a": "xrpl_lab/api/routes.py",
@@ -130,7 +122,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "61cbd9a84d0beec56f47e40d677955503d7a003b",
+  "commit": "e5138caea8115f8fa7ec3f7e89d4cf4cc4d2f66c",
   "defaultBranch": "main",
   "derived": "10 parts, mostly Python (241 files), Astro (13), TypeScript (8), CSS (4), shell (3), JavaScript (2) and HTML (1). Work enters through 8 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run xrpl-lab.",
   "doors": [
@@ -392,9 +384,9 @@
       "to": "xrpl_lab"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-13T12:14:16.693Z",
+  "generatedAt": "2026-12-05T19:24:56.957Z",
   "limits": [
     "1 import could not be resolved: `tests/test_product_smoke.py` imports a path built at run time.",
     "3 writes and 6 reads use paths built at run time and are not named here.",
