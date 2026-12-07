@@ -9,27 +9,39 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c11677a1393c87fba4cc3559712d5c1014706ee79566e01c55dcd562559915e6",
+          "hash": "d65efc4949a7a49bd537641c6ed86d4240b50f38a622a45128c5afe36d7eab9b",
+          "path": ".github/CODEOWNERS"
+        },
+        {
+          "hash": "dbbb774f5e484f489d336660d20f51b614b88d9a1c8f85f104513a16a9f00ac0",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "f647991df74537c3806db8faddac082c7a9617d8bd51504d77ca32d07f6d1121",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "9ddbb2145cd320667ebc9a931a2a4fbcf7c32925edd0e7a2c6ba1411c771c4b1",
+          "hash": "594041a055f4faca27ad5d2354960aae148cab0663a596aeab7c608b3fe389ba",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "43586b44e1a38e1f99f9206692da75bb497d396b7d535669211443756ac854d5",
+          "hash": "e4eb22554bd1b023818ed337447641617727fbb54535871a1e1108aab40936fb",
           "path": ".github/workflows/publish-pypi.yml"
         },
         {
-          "hash": "a81bbcf0ad8dccd4f0aed10a1c3b6fd50b4a98b95fbe24f4d72143a473329c15",
+          "hash": "24d9e0f7527050061c0414ebcfc345a42c5cd2d6fa152c3af3551640cf712902",
           "path": ".github/workflows/release-binaries.yml"
         },
         {
-          "hash": "884a450a1483270845ec288a5f21fc9e053b75db874219aac0a496d1d748f763",
+          "hash": "6cd3364a3c3bc65fc1761be9d1d5f97165ddd5182aa2cb24b2f4413aca06f8f3",
           "path": ".github/workflows/release.yml"
         },
         {
-          "hash": "2ac65355b2261e9ad4f419afb9c6cdb1b02c1889dc8f54ce50083638c5f0eb3d",
+          "hash": "d9659c3460b34354d0753e5c08b3671eac6759da7420d57b5fde548c14163cc7",
+          "path": ".github/workflows/scorecard.yml"
+        },
+        {
+          "hash": "14c944a2f79e78aee24aa6d2401c79e00e63952d129eacda36b8134a4be6cb37",
           "path": ".github/workflows/smoke.yml"
         }
       ],
@@ -54,7 +66,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "2c6a70ec29b61f9495ce6d1c93b3b765deeaf82fc099d6fd57ff47d0c8de96d6",
+          "hash": "13ee306d8bf9e8ff5066e14369d879ae558648e2f8115f04d5caa2b0d72176b6",
           "importNames": [
             {
               "form": "require",
@@ -10466,11 +10478,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "69fe110d65e89dbd60a23591dab0a1b9a18a957dc27b59c1aa659e2921d7139e",
+          "hash": "1af8889211cc418ebc4355c64ca19decf40ae7b145d38e22a50037a84534d62e",
           "path": ".gitignore"
         },
         {
-          "hash": "bac7fd1ec06957977e7611f8ed6d665eea40c90de2205e142445274cbcada25f",
+          "hash": "14ea716c7bc919c69610db9a31f38be73c8d6e3a24cf4c8d967baf8f21af88cb",
           "path": "CHANGELOG.md"
         },
         {
@@ -10526,15 +10538,19 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "55d23c2e59f5918b2357292abf3e313f274d552f848b2b563f8826adb633d56d",
+          "hash": "8ad076b7b3afb24b1422d235d702d1666f5ff6594826a4150799e60ea4d3f33f",
+          "path": "package-lock.json"
+        },
+        {
+          "hash": "34a65092da2883f90f9ac7376fde32e0e15bbba1a624eae0e0ccf0f0b7df4fd0",
           "path": "package.json"
         },
         {
-          "hash": "369357c1e3fb7b76a19f8ee457fdbd58c41bd48941236f9a38d70e1ed5262ccd",
+          "hash": "ace9708e5f00ce62f28c43e07b375a3aa1872733191067504c13006a8922d6b5",
           "path": "pyproject.toml"
         },
         {
-          "hash": "8de8797327ebcf5abe6c5a6d38ab0e9ef6f2d23b671a216ced62925698710262",
+          "hash": "873b9dbf16506b9908c813899511d625f6ca8be3365ce94022c8e40a5611c9d0",
           "path": "uv.lock"
         },
         {
@@ -16200,7 +16216,7 @@
               "line": 7
             }
           ],
-          "hash": "a1b69a6c5fa10c247a2d1edbe0f72a909328c57b64956fa354ed2fa84dd1d0c0",
+          "hash": "3101fd87ed48ce403e52942617b1498b290177678f9e95746e1589780654be67",
           "path": "xrpl_lab/__init__.py"
         },
         {
@@ -23913,10 +23929,9 @@
           "dir": "",
           "job": "lint-and-test",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
-          "step": "Install dependencies"
+          "step": "Install dependencies (frozen uv.lock)"
         },
         {
           "dir": "",
@@ -23924,7 +23939,7 @@
           "programs": [
             "1",
             "cat",
-            "ruff"
+            "uv"
           ],
           "step": "Lint with ruff"
         },
@@ -23932,7 +23947,7 @@
           "dir": "",
           "job": "lint-and-test",
           "programs": [
-            "pytest"
+            "uv"
           ],
           "step": "Run tests"
         },
@@ -23940,7 +23955,6 @@
           "dir": "",
           "job": "lint-and-test",
           "programs": [
-            "python",
             "uv"
           ],
           "step": "Lock file integrity (uv lock --check)"
@@ -23949,8 +23963,8 @@
           "dir": "",
           "job": "lint-and-test",
           "programs": [
-            "pip-audit",
-            "tee"
+            "tee",
+            "uv"
           ],
           "step": "Dependency audit (pip-audit)"
         },
@@ -24177,11 +24191,14 @@
             "atlas/**",
             "codecov.yml",
             "modules/**",
+            "package-lock.json",
+            "package.json",
             "pyproject.toml",
             "site/**",
             "site/src/content/docs/handbook/**",
             "site/src/data/curriculum.json",
             "tests/**",
+            "uv.lock",
             "xrpl_lab/**"
           ]
         },
@@ -24202,6 +24219,7 @@
         "actions/setup-node",
         "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
@@ -24364,7 +24382,7 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Build sdist + wheel"
         }
@@ -24411,6 +24429,8 @@
       ],
       "name": "Publish to PyPI",
       "permissions": [
+        "attestations:write",
+        "contents:read",
         "id-token:write"
       ],
       "pushes": false,
@@ -24448,6 +24468,12 @@
       "stages": [],
       "triggers": [
         {
+          "event": "push",
+          "tags": [
+            "v*"
+          ]
+        },
+        {
           "event": "release",
           "types": [
             "published"
@@ -24455,20 +24481,13 @@
         },
         {
           "event": "workflow_dispatch"
-        },
-        {
-          "event": "workflow_run",
-          "types": [
-            "completed"
-          ],
-          "workflows": [
-            "Release"
-          ]
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/setup-python",
+        "astral-sh/setup-uv",
         "pypa/gh-action-pypi-publish"
       ],
       "usesWorkflowToken": false
@@ -24480,9 +24499,9 @@
           "dir": "",
           "job": "build",
           "programs": [
-            "uv"
+            "echo"
           ],
-          "step": "2"
+          "step": "Require version tag ref"
         },
         {
           "dir": "",
@@ -24498,7 +24517,7 @@
           "programs": [
             "uv"
           ],
-          "step": "Install dependencies + PyInstaller"
+          "step": "Install locked dependencies + PyInstaller"
         },
         {
           "dir": "",
@@ -24578,7 +24597,10 @@
       "mentions": [],
       "name": "Release Binaries",
       "permissions": [
-        "contents:write"
+        "attestations:write",
+        "contents:read",
+        "contents:write",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -24622,16 +24644,10 @@
           ]
         },
         {
-          "event": "workflow_dispatch"
+          "event": "workflow_call"
         },
         {
-          "event": "workflow_run",
-          "types": [
-            "completed"
-          ],
-          "workflows": [
-            "Release"
-          ]
+          "event": "workflow_dispatch"
         }
       ],
       "unresolvedChecks": [
@@ -24640,12 +24656,13 @@
           "manifest": "pyproject.toml",
           "requires": ">=3.11",
           "rule": "D1-python",
-          "step": "Install dependencies + PyInstaller",
-          "tool": "uv pip",
+          "step": "Install locked dependencies + PyInstaller",
+          "tool": "uv sync",
           "why": "no setup-python step before it"
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/download-artifact",
         "actions/upload-artifact",
@@ -24662,12 +24679,10 @@
           "job": "release",
           "programs": [
             "echo",
-            "mkdir",
-            "npm",
-            "popd",
-            "pushd"
+            "node",
+            "npm"
           ],
-          "step": "Install npm >=11.5 in a sandbox for OIDC trusted-publishing auth"
+          "step": "Require npm >= 11.5 for OIDC trusted-publishing auth"
         },
         {
           "dir": "",
@@ -24730,6 +24745,58 @@
             "mktemp"
           ],
           "step": "Create GitHub Release (idempotent)"
+        },
+        {
+          "dir": "",
+          "job": "binaries/build",
+          "programs": [
+            "echo"
+          ],
+          "step": "Require version tag ref"
+        },
+        {
+          "dir": "",
+          "job": "binaries/build",
+          "programs": [
+            "uv"
+          ],
+          "step": "3"
+        },
+        {
+          "dir": "",
+          "job": "binaries/build",
+          "programs": [
+            "uv"
+          ],
+          "step": "Install locked dependencies + PyInstaller"
+        },
+        {
+          "dir": "",
+          "job": "binaries/build",
+          "programs": [
+            "echo"
+          ],
+          "step": "Set path separator"
+        },
+        {
+          "dir": "",
+          "job": "binaries/build",
+          "programs": [
+            "echo",
+            "mv",
+            "uv"
+          ],
+          "step": "Build binary"
+        },
+        {
+          "dir": "",
+          "job": "binaries/release",
+          "programs": [
+            "cat",
+            "cd",
+            "sha256sum"
+          ],
+          "step": "Generate checksums"
         }
       ],
       "elsewhere": [],
@@ -24754,13 +24821,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "Setup Node",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
             },
             {
               "ranges": [
@@ -24772,6 +24839,47 @@
               "step": "Setup Python for pyproject version check",
               "uses": "actions/setup-python",
               "version": "3.11"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "binaries/build",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            },
+            {
+              "labels": [
+                "windows-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "os": "win32"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "binaries/release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
@@ -24797,18 +24905,37 @@
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
+        "contents:read",
         "contents:write",
         "id-token:write"
       ],
       "pushes": false,
-      "reach": [],
+      "reach": [
+        {
+          "boundary": "xrpl_lab",
+          "depth": 0,
+          "files": 51
+        }
+      ],
       "readers": [],
-      "runs": [],
-      "runsCount": 0,
+      "runs": [
+        {
+          "built": true,
+          "job": "binaries/build",
+          "path": "xrpl_lab/__main__.py",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
       "secrets": [
         "GITHUB_TOKEN"
       ],
       "sends": {
+        "assets": [
+          "binary:linux-x64",
+          "binary:win-x64"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -24839,12 +24966,97 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "binaries/build",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install locked dependencies + PyInstaller",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
+        "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python"
+        "actions/setup-python",
+        "actions/upload-artifact",
+        "astral-sh/setup-uv",
+        "softprops/action-gh-release"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 15 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -24853,18 +25065,17 @@
           "dir": "",
           "job": "testnet-smoke",
           "programs": [
-            "pip",
-            "python"
+            "uv"
           ],
-          "step": "Install xrpl-lab"
+          "step": "Install xrpl-lab (frozen uv.lock)"
         },
         {
           "dir": "",
           "job": "testnet-smoke",
           "programs": [
             "1",
-            "python",
-            "tee"
+            "tee",
+            "uv"
           ],
           "step": "Run smoke test"
         },
@@ -24964,7 +25175,8 @@
       "uses": [
         "actions/checkout",
         "actions/setup-python",
-        "actions/upload-artifact"
+        "actions/upload-artifact",
+        "astral-sh/setup-uv"
       ],
       "usesWorkflowToken": false
     },
@@ -25074,8 +25286,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "e5138caea8115f8fa7ec3f7e89d4cf4cc4d2f66c",
-    "tracked": 2891
+    "commit": "66d940f99a6cb13a6706ef17c1d65e890796b6fc",
+    "tracked": 2895
   },
   "landings": [
     {
@@ -25109,6 +25321,11 @@
         {
           "by": ".github/workflows/release.yml",
           "confidence": "config"
+        },
+        {
+          "by": "package-lock.json",
+          "call": "literal",
+          "confidence": "text"
         }
       ],
       "target": "bin/xrpl-lab.js",
@@ -25803,7 +26020,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.8.0"
+      "version": "2.8.1"
     },
     {
       "name": "site",
@@ -25823,8 +26040,8 @@
       "name": "@mcptoolshop/npm-launcher",
       "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
       "range": "^1.2.0",
-      "unknown": "no lockfile",
-      "version": null
+      "version": "1.2.0",
+      "versionFrom": "package-lock.json"
     },
     {
       "field": "dependencies",
@@ -25908,7 +26125,7 @@
       "name": "@mcptoolshop/xrpl-lab",
       "purl": "pkg:npm/%40mcptoolshop/xrpl-lab",
       "repository": "https://github.com/mcp-tool-shop-org/xrpl-lab",
-      "version": "2.8.0"
+      "version": "2.8.1"
     }
   ],
   "submodules": [],

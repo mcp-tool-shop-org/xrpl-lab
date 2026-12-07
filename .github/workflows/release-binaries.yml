@@ -2,35 +2,32 @@
 # Asset naming convention (locked):
 #   xrpl-lab-<version>-<os>-<arch>[.exe]
 #   checksums-<version>.txt
+#
+# Triggered via `workflow_call` from release.yml (after the GitHub Release is
+# created with CHANGELOG notes), on hand-cut `release: [published]`, or via
+# `workflow_dispatch` on a version tag (`--ref vX.Y.Z`). This eliminates the
+# `workflow_run` untrusted-checkout pattern while keeping binary attachment
+# strictly serialized behind GitHub Release creation.
 
 name: Release Binaries
 
 on:
+  workflow_call:
   release:
     types: [published]
-  # workflow_run chains off the Release workflow completing — a Release created
-  # by release.yml with GITHUB_TOKEN does not fire `release: published`. Gated
-  # on success in the build job; the tag is resolved from
-  # github.event.workflow_run.head_branch (github.ref is main under this event).
-  # See publish-pypi.yml for the full rationale.
-  workflow_run:
-    workflows: [Release]
-    types: [completed]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Tag to build (e.g. v1.6.0). On release/workflow_run events the tag comes from the event.'
-        required: true
+  workflow_dispatch: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: release-binaries-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    # Under workflow_run, only build if the upstream Release succeeded (release /
-    # workflow_dispatch set workflow_run to null → success check stays truthy).
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -44,18 +41,26 @@ jobs:
             ext: ".exe"
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Require version tag ref
+        shell: bash
+        run: |
+          if [[ ! "${GITHUB_REF_NAME}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Release Binaries must run on a version tag ref (e.g. --ref v2.8.1), got '${GITHUB_REF_NAME}'"
+            exit 1
+          fi
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: ${{ github.event.workflow_run.head_branch || github.event.inputs.tag || github.event.release.tag_name || github.ref }}
+          persist-credentials: false
 
-      - uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - run: uv python install 3.12
 
-      - run: uv venv
-
-      - name: Install dependencies + PyInstaller
-        run: uv pip install . "pyinstaller>=6.9.0"
+      - name: Install locked dependencies + PyInstaller
+        run: |
+          uv sync --frozen --python 3.12 --no-dev
+          uv pip install "pyinstaller>=6.9.0"
 
       - name: Set path separator
         id: sep
@@ -64,13 +69,9 @@ jobs:
 
       - name: Build binary
         shell: bash
-        env:
-          # Through env, never interpolated into the script: head_branch is a ref name,
-          # and a ref name may carry shell syntax.
-          REF_NAME: ${{ github.event.workflow_run.head_branch || github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
         run: |
-          VERSION=${REF_NAME#v}
-          uv run pyinstaller --onefile --name "xrpl-lab" --console \
+          VERSION="${GITHUB_REF_NAME#v}"
+          uv run --no-sync pyinstaller --onefile --name "xrpl-lab" --console \
             --collect-submodules rich \
             --collect-submodules pydantic \
             --collect-data xrpl \
@@ -103,8 +104,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: artifacts
           pattern: binary-*
@@ -112,15 +115,18 @@ jobs:
 
       - name: Generate checksums
         shell: bash
-        env:
-          REF_NAME: ${{ github.event.workflow_run.head_branch || github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
         run: |
-          VERSION=${REF_NAME#v}
+          VERSION="${GITHUB_REF_NAME#v}"
           cd artifacts
           sha256sum * > "checksums-${VERSION}.txt"
           cat "checksums-${VERSION}.txt"
 
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: artifacts/*
+
       - uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3.0.0
         with:
           files: artifacts/*
-          tag_name: ${{ github.event.workflow_run.head_branch || github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+          tag_name: ${{ github.ref_name }}

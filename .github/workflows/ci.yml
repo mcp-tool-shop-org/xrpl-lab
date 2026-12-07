@@ -7,6 +7,9 @@ on:
       - "modules/**"
       - "tests/**"
       - "pyproject.toml"
+      - "uv.lock"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/**"
       - "atlas/**"
       # Doc surfaces the drift gate (tests/test_docs_drift.py) pins — so a
@@ -50,6 +53,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
       # The committed Atlas map (atlas/) must match the tree. Atlas needs
       # Node 22 or later, and the map is the same on every cell, so it is
       # checked on the 3.12 cell only.
@@ -63,20 +69,18 @@ jobs:
         if: matrix.python-version == '3.12'
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+      - name: Install dependencies (frozen uv.lock)
+        run: uv sync --frozen --python "${{ matrix.python-version }}" --extra dev
 
       - name: Lint with ruff
         run: |
-          ruff check xrpl_lab/ tests/ > ruff.log 2>&1 || RUFF_EXIT=$?
+          uv run --no-sync ruff check xrpl_lab/ tests/ > ruff.log 2>&1 || RUFF_EXIT=$?
           cat ruff.log
           exit ${RUFF_EXIT:-0}
 
       - name: Run tests
         id: tests
-        run: pytest tests/ -v --tb=short --junitxml=pytest-report.xml ${{ env.COVERAGE_LEG == 'true' && '--cov=xrpl_lab --cov-report=term --cov-report=xml --cov-fail-under=90' || '' }}
+        run: uv run --no-sync pytest tests/ -v --tb=short --junitxml=pytest-report.xml ${{ env.COVERAGE_LEG == 'true' && '--cov=xrpl_lab --cov-report=term --cov-report=xml --cov-fail-under=90' || '' }}
 
       # The codecov job below uploads what these two steps save; this job
       # never holds an OIDC token. Coverage is saved when the tests passed,
@@ -105,33 +109,27 @@ jobs:
           overwrite: true
 
       - name: Lock file integrity (uv lock --check)
-        # TC-004: verify.sh runs `uv lock --check` but CI did not, so a committed
-        # uv.lock could drift out of sync with pyproject.toml (the CVE security
-        # floors depend on the resolved tree) while CI stayed green. Mirror the
-        # local gate here. Gated to a single matrix leg (3.12) like pip-audit —
-        # the lock is interpreter-independent, so checking it twice is redundant.
-        # `uv` is installed via pip (self-contained; no extra pinned action) and
-        # the check is guarded on uv.lock existing, exactly like verify.sh.
+        # TC-004: verify.sh runs `uv lock --check` and CI mirrors that gate here
+        # using the SHA-pinned setup-uv installation above (no unpinned pip install).
         if: matrix.python-version == '3.12'
         run: |
-          python -m pip install uv
           if [ -f uv.lock ]; then
             uv lock --check
           fi
 
       - name: Dependency audit (pip-audit)
         # Catches known CVEs in the dependency tree. pip-audit is already a dev
-        # dep (installed above via .[dev]) and verify.sh runs the same gate
-        # locally, so CI mirrors local. Gated to a single matrix leg (3.12) —
-        # auditing the resolved tree twice is redundant and the deps don't
-        # differ by interpreter here; this keeps CI minutes lean.
+        # dep (installed above from uv.lock via --extra dev) and verify.sh runs
+        # the same gate locally, so CI mirrors local. Gated to a single matrix
+        # leg (3.12) — auditing the resolved tree twice is redundant and the
+        # deps don't differ by interpreter here; this keeps CI minutes lean.
         if: matrix.python-version == '3.12'
         # pipefail so a pip-audit non-zero exit (vulns found) propagates through
         # the tee and FAILS the job, rather than tee's success masking it.
         #
-        # --skip-editable: the project installs itself editable via `pip install
-        # -e ".[dev]"`; pip-audit cannot resolve the editable xrpl-lab on PyPI,
-        # so we skip it and audit the dependency tree, not the project itself.
+        # --skip-editable: the project installs itself editable; pip-audit cannot
+        # resolve the editable xrpl-lab on PyPI, so we skip it and audit the
+        # dependency tree, not the project itself.
         #
         # NO --strict: `--strict` makes pip-audit exit non-zero whenever a dep is
         # *skipped* — including the editable self-package we skip above — so
@@ -141,12 +139,10 @@ jobs:
         #
         # --ignore-vuln PYSEC-2026-196: this advisory is against `pip` itself
         # (the installer/build toolchain), not a dependency we declare or ship.
-        # CI upgrades pip above, and the audit is scoped to our declared tree;
-        # auditing the installer is out of scope. Remove if pip is ever pinned
-        # as a real dependency.
+        # Remove if pip is ever pinned as a real dependency.
         run: |
           set -o pipefail
-          pip-audit --skip-editable --ignore-vuln PYSEC-2026-196 | tee pip-audit.log
+          uv run --no-sync pip-audit --skip-editable --ignore-vuln PYSEC-2026-196 | tee pip-audit.log
 
       - name: Upload test artifacts
         if: always()
