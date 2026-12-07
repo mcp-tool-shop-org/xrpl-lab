@@ -1,5 +1,36 @@
 # Changelog
 
+## 2.8.1 — 2026-12-07
+
+Supply-chain and OpenSSF Scorecard security hardening release. No runtime CLI,
+curriculum, or proof-pack format changes.
+
+### Security
+
+- **Resolve 30 `filelock` OSV advisories in `uv.lock`.** Add a `filelock>=4.3.3`
+  dev security floor in `pyproject.toml` and upgrade `uv.lock` (`4.2.10 -> 4.3.3`),
+  clearing all 30 advisories (e.g. `GHSA-22wc-j8c9-7gxg`, `GHSA-386w-3w6q-9c53`).
+- **Eliminate `workflow_run` untrusted checkout patterns.** Remove `workflow_run`
+  triggers and untrusted `ref:` checkouts from `publish-pypi.yml` and
+  `release-binaries.yml`; trigger `publish-pypi.yml` directly on version tags
+  (preserving PyPI OIDC Trusted Publishing) and invoke `release-binaries.yml`
+  via `workflow_call` from `release.yml` after GitHub Release creation.
+- **Enforce least-privilege workflow token permissions.** Add explicit read-only
+  or empty top-level `permissions:` across all workflows (`pages.yml`,
+  `publish-pypi.yml`, `release-binaries.yml`, `release.yml`) and scope write
+  permissions strictly to the jobs that require them.
+- **Pin CI and release dependencies.** Install Python dependencies from frozen
+  `uv.lock` hashes in `ci.yml` and `smoke.yml`, build distributions with
+  `uv build` in `publish-pypi.yml`, use Node 24 LTS (bundling npm >= 11.5) in
+  `release.yml`, and commit root `package-lock.json` for `npm ci`.
+- **Add GitHub build provenance attestations.** Emit SHA-pinned
+  `actions/attest-build-provenance` attestations for release binaries and
+  checksums in `release-binaries.yml` and for wheel/sdist builds in
+  `publish-pypi.yml`.
+- **Add Dependabot and CODEOWNERS.** Configure `.github/dependabot.yml`
+  (GitHub Actions, pip, uv, root npm, and site npm on a weekly cadence) and
+  `.github/CODEOWNERS`.
+
 ## 2.8.0 — 2026-11-13
 
 Testnet and Devnet are wiped on 2026-11-25. This release is for that: proof

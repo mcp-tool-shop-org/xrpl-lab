@@ -1,95 +1,86 @@
-# Publish xrpl-lab sdist + wheel to PyPI on release: published.
+# Publish xrpl-lab sdist + wheel to PyPI on version tag push or release: published.
 #
 # Auth: PyPI Trusted Publisher (OIDC). No PYPI_TOKEN secret required.
-# Pre-condition (one-time, Mike-action at pypi.org):
-#   pypi.org/manage/account/publishing/ -> Add a new pending publisher
-#     Owner:        mcp-tool-shop-org
-#     Repository:   xrpl-lab
-#     Workflow:     publish-pypi.yml
-#     Environment:  (leave empty)
+# Pre-condition (configured at pypi.org):
+#   Owner:        mcp-tool-shop-org
+#   Repository:   xrpl-lab
+#   Workflow:     publish-pypi.yml
+#   Environment:  (empty)
 #
 # Concurrency: cancel-in-progress=false because publish is a one-shot
 # operation — interrupting mid-upload corrupts the release flow.
 #
 # This workflow is intentionally separate from release-binaries.yml:
 # binaries are GitHub Release assets for npm-launcher consumers; PyPI is
-# the primary `pipx install xrpl-lab` distribution path. Two distinct
-# concerns, two distinct failure modes.
+# the primary `pipx install xrpl-lab` distribution path. Triggering directly
+# on `push: tags: ['v*']` (plus `release: published` for hand-cut releases)
+# eliminates the `workflow_run` untrusted-checkout pattern while preserving
+# the PyPI Trusted Publisher filename binding (`publish-pypi.yml`).
 
 name: Publish to PyPI
 
 on:
+  push:
+    tags: ['v*']
   release:
     types: [published]
-  # workflow_run is the load-bearing trigger. A Release created by release.yml
-  # using GITHUB_TOKEN does NOT fire `release: published` (GitHub's recursion
-  # guard against workflow-author loops), so we chain off the Release workflow
-  # COMPLETING instead (gated on success below). `release: published` is kept
-  # for manual hand-cut releases (attributed to a user, fires normally).
-  workflow_run:
-    workflows: [Release]
-    types: [completed]
-  workflow_dispatch: {}  # manual fallback / re-run on transient failure
+  workflow_dispatch: {}  # manual fallback / re-run on transient failure (--ref vX.Y.Z)
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_branch || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   publish:
-    # Skip prereleases (alpha/beta/rc) — they must not land on PyPI's stable
-    # index. Under workflow_run, only proceed if the upstream Release succeeded
-    # (release / workflow_dispatch set workflow_run to null, which keeps the
-    # success check truthy — we only short-circuit FAILED workflow_run events).
-    if: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && (github.event_name != 'release' || !github.event.release.prerelease) }}
+    # Skip prereleases (alpha/beta/rc or tags containing '-') — they must not
+    # land on PyPI's stable index.
+    if: ${{ (github.event_name != 'release' || !github.event.release.prerelease) && (github.event_name != 'push' || !contains(github.ref_name, '-')) }}
     runs-on: ubuntu-latest
     permissions:
-      id-token: write  # required for trusted publisher OIDC exchange
+      contents: read
+      id-token: write       # PyPI Trusted Publisher OIDC + Sigstore provenance
+      attestations: write   # GitHub build provenance attestation for dist/*
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          # Under workflow_run, github.ref is the default branch (main), NOT the
-          # tag — build from the tag that started the Release run so the version
-          # is correct even if main has advanced past it.
-          ref: ${{ github.event.workflow_run.head_branch || github.event.release.tag_name || github.ref }}
+          persist-credentials: false
 
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: "3.12"
 
-      # Defense-in-depth (TC-003): this job builds+publishes to PyPI under the
-      # workflow_run trigger, which trusts release.yml's own version gate. Assert
-      # the resolved tag matches pyproject [project].version HERE too, so a
-      # misconfigured or bypassed upstream can't push a version-mismatched wheel.
-      # Mirrors release.yml's tomllib check. tomllib is stdlib in 3.11+. The tag
-      # comes from workflow_run.head_branch (chained releases) OR release.tag_name
-      # (hand-cut releases) — the SAME ref the checkout above used; workflow_dispatch
-      # sets both to empty, in which case we skip the assertion (nothing to gate).
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      # Defense-in-depth (TC-003): assert the tag matches pyproject [project].version
+      # before building and publishing to PyPI.
       - name: Verify tag matches pyproject.toml version
-        env:
-          TAG_REF: ${{ github.event.workflow_run.head_branch || github.event.release.tag_name || '' }}
         run: |
-          if [ -z "${TAG_REF}" ]; then
-            echo "No tag ref (workflow_dispatch) — skipping version gate."
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
+            echo "Not a tag ref (${GITHUB_REF_TYPE}: ${GITHUB_REF_NAME}) — skipping version gate."
             exit 0
           fi
           PY_VERSION=$(python3 -c "import tomllib; print(tomllib.loads(open('pyproject.toml').read())['project']['version'])")
-          TAG_VERSION="${TAG_REF#v}"
-          echo "pyproject.toml: ${PY_VERSION} | tag: ${TAG_REF} -> ${TAG_VERSION}"
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          echo "pyproject.toml: ${PY_VERSION} | tag: ${GITHUB_REF_NAME} -> ${TAG_VERSION}"
           if [ "${PY_VERSION}" != "${TAG_VERSION}" ]; then
             echo "::error::Tag ${TAG_VERSION} does not match pyproject.toml version ${PY_VERSION}"
             exit 1
           fi
 
       - name: Build sdist + wheel
-        run: |
-          python -m pip install --upgrade build
-          python -m build
+        run: uv build
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
-          # Idempotent: a re-run or an accidental double-fire (release event +
-          # workflow_run) treats an already-uploaded file as success instead of
-          # erroring with E409 ("File already exists").
+          # Idempotent: a re-run or an accidental double-fire treats an
+          # already-uploaded file as success instead of erroring with E409.
           skip-existing: true
