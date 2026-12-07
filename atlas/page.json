@@ -41,66 +41,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
-      "changed": 13,
+      "changed": 2,
       "moved": 0,
-      "parts": 4,
-      "removed": 0,
+      "parts": 2,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `package-lock.json`, `package.json` and `uv.lock`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to PyPI now also starts when a tag matching `v*` is pushed.",
-        "subjects": [
-          ".github/workflows/publish-pypi.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to PyPI no longer starts when the workflow Release completes.",
-        "subjects": [
-          ".github/workflows/publish-pypi.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 4 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "bin/xrpl-lab.js is now also read by package-lock.json.",
-        "subjects": [
-          "bin/xrpl-lab.js",
-          "package-lock.json"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 13 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-07; 1 file removed and 2 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "e5138caea8115f8fa7ec3f7e89d4cf4cc4d2f66c",
-      "generatedAt": "2026-12-05T19:24:56.957Z"
+      "commit": "66d940f99a6cb13a6706ef17c1d65e890796b6fc",
+      "generatedAt": "2026-12-07T17:00:46.224Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "bin/xrpl-lab.js",
       "b": "xrpl_lab/__init__.py",
-      "either": 6,
+      "either": 7,
       "partLabels": [
         "bin",
         "xrpl_lab"
@@ -110,7 +76,7 @@
         "xrpl_lab"
       ],
       "relation": "none",
-      "shared": 5
+      "shared": 6
     },
     {
       "a": "xrpl_lab/api/routes.py",
@@ -148,7 +114,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 2 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "66d940f99a6cb13a6706ef17c1d65e890796b6fc",
+  "commit": "712ede44f373bdffbd8dec9825fe9b41268209b0",
   "defaultBranch": "main",
   "derived": "10 parts, mostly Python (241 files), Astro (13), TypeScript (8), CSS (4), shell (3), JavaScript (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run xrpl-lab.",
   "doors": [
@@ -445,7 +411,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-07T17:00:46.224Z",
+  "generatedAt": "2026-12-07T18:17:19.311Z",
   "limits": [
     "1 import could not be resolved: `tests/test_product_smoke.py` imports a path built at run time.",
     "3 writes and 6 reads use paths built at run time and are not named here.",
