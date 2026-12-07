@@ -11,6 +11,7 @@
   <a href="https://pypi.org/project/xrpl-lab/"><img src="https://img.shields.io/pypi/v/xrpl-lab.svg" alt="PyPI"></a>
   <a href="https://www.npmjs.com/package/@mcptoolshop/xrpl-lab"><img src="https://img.shields.io/npm/v/@mcptoolshop/xrpl-lab.svg" alt="npm"></a>
   <a href="https://codecov.io/gh/mcp-tool-shop-org/xrpl-lab"><img src="https://codecov.io/gh/mcp-tool-shop-org/xrpl-lab/branch/main/graph/badge.svg" alt="Coverage"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/xrpl-lab"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/xrpl-lab/badge" alt="OpenSSF Scorecard"></a>
   <a href="https://github.com/mcp-tool-shop-org/xrpl-lab/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License"></a>
   <a href="https://mcp-tool-shop-org.github.io/xrpl-lab/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page"></a>
 </p>

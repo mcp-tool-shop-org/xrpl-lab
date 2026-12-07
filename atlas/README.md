@@ -1,19 +1,14 @@
 # xrpl-lab: how it works
 
-Mapped at 2026-12-07 from commit 66d940f by Atlas 1.28.0.
+Mapped at 2026-12-07 from commit 712ede4 by Atlas 1.28.0.
 
 ## What this is
 
 10 parts, mostly Python (241 files), Astro (13), TypeScript (8), CSS (4), shell (3), JavaScript (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 4 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run xrpl-lab.
 
-## What changed since 2026-12-05 (e5138ca)
+## What changed since 2026-12-07 (66d940f)
 
-- CI's push trigger now also names `package-lock.json`, `package.json` and `uv.lock`.
-- Publish to PyPI now also starts when a tag matching `v*` is pushed.
-- Publish to PyPI no longer starts when the workflow Release completes.
-- And 4 more changes to doors.
-- bin/xrpl-lab.js is now also read by package-lock.json.
-- 4 files added and 13 changed content, across 4 parts.
+Nothing structural changed since 2026-12-07; 1 file removed and 2 changed content.
 
 ## What comes in
 
@@ -63,7 +58,7 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **bin/xrpl-lab.js** and **xrpl_lab/__init__.py** changed together in 5 of 6 commits, though neither part imports the other.
+- **bin/xrpl-lab.js** and **xrpl_lab/__init__.py** changed together in 6 of 7 commits, though neither part imports the other.
 - **xrpl_lab/api/routes.py** and **xrpl_lab/state.py** changed together in 5 of 8 commits, inside the xrpl_lab part.
 - **xrpl_lab/doctor.py** and **xrpl_lab/workshop.py** changed together in 4 of 7 commits, inside the xrpl_lab part.
 
