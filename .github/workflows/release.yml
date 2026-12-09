@@ -1,8 +1,13 @@
 name: Release
 
-# Publishes the npm binary-launcher wrapper (@mcptoolshop/xrpl-lab) via OIDC
-# trusted publishing — NO NPM_TOKEN — creates the GitHub Release, and invokes
-# release-binaries.yml via workflow_call to attach attested platform binaries.
+# Draft-first release pipeline for @mcptoolshop/xrpl-lab + GitHub Release:
+#   1. stage-release: verify tag matches package.json, pyproject.toml, and
+#      bin/xrpl-lab.js, run npm pack dry-run, and create a --draft GitHub Release.
+#   2. binaries: build platform binaries + checksums via release-binaries.yml
+#      and upload them to the mutable draft release.
+#   3. publish-npm: verify all expected release assets exist on the draft,
+#      seal the release (--draft=false, locking Immutable Releases), and THEN
+#      publish @mcptoolshop/xrpl-lab to npm via OIDC trusted publishing.
 # publish-pypi.yml triggers independently on the same version tag push.
 # This workflow's filename (release.yml) is bound to the npm trusted publisher
 # for mcp-tool-shop-org/xrpl-lab; do not rename it.
@@ -24,36 +29,30 @@ permissions:
   contents: read
 
 jobs:
-  release:
-    name: Publish npm (OIDC) + GitHub Release
+  stage-release:
+    name: Stage Draft Release
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write   # GitHub Release creation
-      id-token: write   # npm provenance + OIDC trusted-publishing auth
+      contents: write   # Draft GitHub Release creation
 
     steps:
+      - name: Require version tag ref
+        run: |
+          if [[ ! "${GITHUB_REF_NAME}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Release must run on a version tag ref (e.g. v2.8.3), got '${GITHUB_REF_NAME}'"
+            exit 1
+          fi
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      # Node 24 LTS bundles npm >= 11.5 natively, which is required for OIDC
-      # trusted-publishing auth without running an unpinned `npm install npm@latest`.
       - name: Setup Node
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e  # v6.4.0
         with:
           node-version: 24
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Require npm >= 11.5 for OIDC trusted-publishing auth
-        run: |
-          NPM_VERSION="$(npm --version)"
-          echo "node $(node --version), npm ${NPM_VERSION}"
-          if ! node -e 'const [maj, min] = process.argv[1].split(".").map(Number); process.exit(maj > 11 || (maj === 11 && min >= 5) ? 0 : 1)' "${NPM_VERSION}"; then
-            echo "::error::npm ${NPM_VERSION} cannot do OIDC trusted publishing (needs >= 11.5). Use a Node release that bundles a newer npm."
-            exit 1
-          fi
 
       - name: Verify tag matches package.json version
         run: |
@@ -107,13 +106,19 @@ jobs:
       - name: npm pack dry-run (verify tarball shape)
         run: npm pack --dry-run
 
-      - name: Publish to npm with provenance (OIDC trusted publisher)
-        run: npm publish --provenance --access public
-
-      - name: Create GitHub Release (idempotent)
+      - name: Stage draft GitHub Release (idempotent)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if IS_DRAFT=$(gh release view "${GITHUB_REF_NAME}" --json isDraft --jq '.isDraft' 2>/dev/null); then
+            if [ "${IS_DRAFT}" = "true" ]; then
+              echo "Draft release ${GITHUB_REF_NAME} already exists; reusing it."
+              exit 0
+            fi
+            echo "::error::Release ${GITHUB_REF_NAME} already exists and is already published (isDraft=${IS_DRAFT})."
+            exit 1
+          fi
+
           # Extract the `## <version> — ...` section from CHANGELOG.md as notes;
           # fall back to the tag name if the section is missing.
           VERSION="${GITHUB_REF_NAME#v}"
@@ -130,20 +135,86 @@ jobs:
             echo "See CHANGELOG.md for details." >> "${NOTES_FILE}"
           fi
 
-          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            echo "Release ${GITHUB_REF_NAME} already exists; skipping create."
-          else
-            gh release create "${GITHUB_REF_NAME}" \
-              --title "XRPL Lab ${GITHUB_REF_NAME}" \
-              --notes-file "${NOTES_FILE}" \
-              --verify-tag
-          fi
+          gh release create "${GITHUB_REF_NAME}" \
+            --draft \
+            --title "XRPL Lab ${GITHUB_REF_NAME}" \
+            --notes-file "${NOTES_FILE}" \
+            --verify-tag
 
   binaries:
     name: Release Binaries
-    needs: release
+    needs: stage-release
     permissions:
       contents: write
       id-token: write
       attestations: write
     uses: ./.github/workflows/release-binaries.yml
+
+  publish-npm:
+    name: Seal Release & Publish npm (OIDC)
+    needs: binaries
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # Seal draft GitHub Release after asset verification
+      id-token: write   # npm provenance + OIDC trusted-publishing auth
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Node 24 LTS bundles npm >= 11.5 natively, which is required for OIDC
+      # trusted-publishing auth without running an unpinned `npm install npm@latest`.
+      - name: Setup Node
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e  # v6.4.0
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Require npm >= 11.5 for OIDC trusted-publishing auth
+        run: |
+          NPM_VERSION="$(npm --version)"
+          echo "node $(node --version), npm ${NPM_VERSION}"
+          if ! node -e 'const [maj, min] = process.argv[1].split(".").map(Number); process.exit(maj > 11 || (maj === 11 && min >= 5) ? 0 : 1)' "${NPM_VERSION}"; then
+            echo "::error::npm ${NPM_VERSION} cannot do OIDC trusted publishing (needs >= 11.5). Use a Node release that bundles a newer npm."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: npm pack dry-run (verify tarball shape)
+        run: npm pack --dry-run
+
+      - name: Verify draft release assets and seal GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          EXPECTED_ASSETS=(
+            "xrpl-lab-${VERSION}-linux-x64"
+            "xrpl-lab-${VERSION}-win-x64.exe"
+            "checksums-${VERSION}.txt"
+          )
+          RELEASE_JSON="$(gh release view "${GITHUB_REF_NAME}" --json isDraft,assets)"
+          IS_DRAFT="$(echo "${RELEASE_JSON}" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(Boolean(d.isDraft));')"
+          ATTACHED="$(echo "${RELEASE_JSON}" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); for (const a of d.assets || []) console.log(a.name);')"
+          echo "Attached assets:"
+          echo "${ATTACHED}"
+          for asset in "${EXPECTED_ASSETS[@]}"; do
+            if ! echo "${ATTACHED}" | grep -Fxq "${asset}"; then
+              echo "::error::Missing expected release asset '${asset}' on ${GITHUB_REF_NAME}"
+              exit 1
+            fi
+          done
+          if [ "${IS_DRAFT}" = "true" ]; then
+            gh release edit "${GITHUB_REF_NAME}" --draft=false
+            echo "Sealed GitHub Release ${GITHUB_REF_NAME} (draft -> published)."
+          else
+            echo "Release ${GITHUB_REF_NAME} is already published; verified assets."
+          fi
+
+      - name: Publish to npm with provenance (OIDC trusted publisher)
+        run: npm publish --provenance --access public

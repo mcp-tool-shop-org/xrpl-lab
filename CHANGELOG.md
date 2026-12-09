@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.8.3 — 2026-12-09
+
+Release pipeline fix for GitHub Immutable Releases. No runtime CLI, curriculum,
+or proof-pack format changes.
+
+### CI & Release
+
+- **Stage draft GitHub Release before binary upload and npm publish.** Refactor
+  `.github/workflows/release.yml` into ordered `stage-release` (`--draft`
+  release creation) -> `binaries` (`release-binaries.yml` via `workflow_call`)
+  -> `publish-npm` (asset verification, `--draft=false` seal, and OIDC npm
+  publish) jobs so platform binaries and checksums attach while the release is
+  still mutable.
+- **Upload assets via `gh release upload` in `release-binaries.yml`.** Replace
+  `softprops/action-gh-release` and drop the post-publish trigger so binary
+  uploads never mutate release metadata or fire on sealed immutable releases.
+- **Align release manifests.** Bump package manifests, lockfiles, and launcher
+  config to `2.8.3`.
+
 ## 2.8.2 — 2026-12-08
 
 OpenSSF Scorecard and Best Practices alignment release. No runtime CLI,
