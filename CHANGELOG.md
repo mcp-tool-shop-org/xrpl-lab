@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.8.2 — 2026-12-08
+
+OpenSSF Scorecard and Best Practices alignment release. No runtime CLI,
+curriculum, or proof-pack format changes.
+
+### Security & Maintenance
+
+- **Add OpenSSF Scorecard and Best Practices Passing badges.** Surface the
+  project's passing OpenSSF Best Practices (`#17689`) and Scorecard badges in
+  `README.md`.
+- **Quiet Dependabot to security-updates-only mode.** Set
+  `open-pull-requests-limit: 0` across all ecosystems in
+  `.github/dependabot.yml` and remove `.github/CODEOWNERS` for solo-maintainer
+  hygiene.
+- **Align release manifests.** Bump package manifests, lockfiles, and
+  launcher config to `2.8.2`.
+
 ## 2.8.1 — 2026-12-07
 
 Supply-chain and OpenSSF Scorecard security hardening release. No runtime CLI,
